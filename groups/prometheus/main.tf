@@ -6,6 +6,14 @@ terraform {
       source  = "hashicorp/aws"
       version = "3.76.1"
     }
+    template = {
+      source  = "hashicorp/template"
+      version = "2.2.0"
+    }
+    vault = {
+      source  = "hashicorp/vault"
+      version = "5.14.0"
+    }
   }
   backend "s3" {}
 }

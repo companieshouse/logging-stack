@@ -1,10 +1,25 @@
-provider "aws" {
-  region  = var.region
-  version = "~> 2.0"
+terraform {
+  required_version = ">= 0.13.0, < 0.14"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "3.76.1"
+    }
+    template = {
+      source  = "hashicorp/template"
+      version = "2.2.0"
+    }
+    vault = {
+      source  = "hashicorp/vault"
+      version = "5.14.0"
+    }
+  }
+  backend "s3" {}
 }
 
-terraform {
-  backend "s3" {}
+provider "aws" {
+  region = var.region
 }
 
 data "aws_ami" "elasticsearch" {
